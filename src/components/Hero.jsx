@@ -1,32 +1,61 @@
+import { useCallback, useRef, useState, useSyncExternalStore } from 'react'
+
+function useMediaQuery(query) {
+  const subscribe = useCallback((notify) => {
+    const media = window.matchMedia(query)
+    media.addEventListener('change', notify)
+    return () => media.removeEventListener('change', notify)
+  }, [query])
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false)
+}
+
 function Hero() {
+  const videoRef = useRef(null)
+  const [playing, setPlaying] = useState(false)
+  const [failedSource, setFailedSource] = useState(null)
+  const mobile = useMediaQuery('(max-width: 900px) and (orientation: portrait)')
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const variant = mobile ? 'mobile' : 'desktop'
+  const source = `/hero-video/shreesarv-reel-${variant}.mp4`
+  const poster = `/hero-video/shreesarv-reel-${variant}-poster.jpg`
+  const canPlay = !reducedMotion && failedSource !== source
+
+  async function toggleVideo() {
+    const video = videoRef.current
+    if (!video) return
+    if (video.paused) {
+      try { await video.play() } catch { setPlaying(false) }
+    } else video.pause()
+  }
+
   return (
-    <section className="hero-section">
-      <div className="hero-orbit orbit-one"></div><div className="hero-orbit orbit-two"></div>
-      <div className="hero-copy reveal">
-        <p className="eyebrow"><span></span> Software · AI · Digital Services</p>
-        <h1>Technology that moves <em>ideas</em> into action.</h1>
-        <p className="hero-lead">Customized, secure and scalable digital solutions for government departments, institutions and growing businesses.</p>
-        <div className="hero-actions">
-          <a className="button button-primary" href="#services">Explore our services <i className="fa-solid fa-arrow-down"></i></a>
-          <a className="text-link" href="#about">Meet Shreesarv <i className="fa-solid fa-arrow-right"></i></a>
-        </div>
+    <section className="hero-section hero-story" aria-labelledby="hero-title">
+      <div className="hero-media" aria-hidden="true">
+        <img className="hero-story-poster" src={poster} alt="" fetchPriority="high" />
+        {canPlay && <video
+          key={source}
+          ref={videoRef}
+          src={source}
+          autoPlay muted loop playsInline preload="auto"
+          poster={poster}
+          onLoadStart={() => setPlaying(false)}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onError={() => { setPlaying(false); setFailedSource(source) }}
+        />}
       </div>
-      <div className="hero-visual" aria-hidden="true">
-        <div className="code-window">
-          <div className="window-top"><i></i><i></i><i></i><span>intelligence.system</span></div>
-          <div className="code-body">
-            <span className="line">01</span><span><b className="accent">const</b> betterTomorrow = <b className="blue">true</b>;</span>
-            <span className="line">02</span><span><b className="accent">build</b>({'{'}</span>
-            <span className="line">03</span><span>&nbsp;&nbsp;software: <b className="blue">“scalable”</b>,</span>
-            <span className="line">04</span><span>&nbsp;&nbsp;intelligence: <b className="blue">“practical”</b>,</span>
-            <span className="line">05</span><span>&nbsp;&nbsp;impact: <b className="blue">“measurable”</b></span>
-            <span className="line">06</span><span>{'}'});</span>
-          </div>
-        </div>
-        <div className="float-chip chip-ai"><i className="fa-solid fa-wand-magic-sparkles"></i> AI ready</div>
-        <div className="float-chip chip-secure"><i className="fa-solid fa-shield-halved"></i> Secure by design</div>
+      <div className="hero-accessible-copy">
+        <h1 id="hero-title">Technology that turns Vision into Reality.</h1>
+        <p>Shreesarv Intelligence: 13 capabilities across software development, AI, digital services, infrastructure and technology consulting. Explore all services below.</p>
       </div>
-      <div className="scroll-note"><span></span> Scroll to discover</div>
+      <div className="hero-story-actions">
+        <a className="button button-primary" href="#services">Explore services</a>
+        <a className="text-link" href="#about">About us</a>
+      </div>
+      {canPlay && <button className="hero-video-toggle" type="button" onClick={toggleVideo} aria-label={playing ? 'Pause hero video' : 'Play hero video'}>
+        <i aria-hidden="true" className={`fa-solid ${playing ? 'fa-pause' : 'fa-play'}`}></i>
+        <span>{playing ? 'Pause' : 'Play'}</span>
+      </button>}
     </section>
   )
 }

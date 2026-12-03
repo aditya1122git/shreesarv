@@ -11,9 +11,17 @@ import Capabilities from './components/Capabilities'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Careers from './components/Careers'
+import AdminPortal from './admin/AdminPortal'
+import CareerDetail from './components/CareerDetail'
 
 function App() {
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
+  const isAdminRoute = ['/admin/login', '/admin/dashboard', '/admin/jobs', '/admin/inquiries', '/admin/profile'].includes(currentPath)
+  const careerMatch = currentPath.match(/^\/careers\/([^/]+)$/)
+
   useEffect(() => {
+    if (isAdminRoute) return undefined
+
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('visible')),
       { threshold: 0.12 },
@@ -21,7 +29,15 @@ function App() {
 
     document.querySelectorAll('.reveal').forEach((element) => observer.observe(element))
     return () => observer.disconnect()
-  }, [])
+  }, [isAdminRoute])
+
+  if (isAdminRoute) {
+    return <AdminPortal />
+  }
+
+  if (careerMatch) {
+    return <CareerDetail slug={decodeURIComponent(careerMatch[1])} />
+  }
 
   return (
     <div className="site-shell">
