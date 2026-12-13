@@ -16,6 +16,7 @@ function Header() {
         <a href="/#about" onClick={closeMenu}>What we are</a>
         <a href="/#services" onClick={closeMenu}>What we do</a>
         <a href="/#approach" onClick={closeMenu}>Approach</a>
+        <a href="/#" onClick={closeMenu}>Projects</a>
         <a href="/#capabilities" onClick={closeMenu}>Capabilities</a>
         <a href="/#careers" onClick={closeMenu}>Careers</a>
         <a href="/#contact" className="nav-cta" onClick={closeMenu}>Let's connect</a>
