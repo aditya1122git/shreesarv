@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import AdminLoader from './AdminLoader'
+import { qualifications } from '../data/education'
 
 function AdminJobsPage({ jobs, form, editingId, editorOpen, loading, saving, onOpenEditor, onCloseEditor, onFieldChange, onSave, onEdit, onStatus, onDelete, onOpenDetail }) {
   const [pendingDelete, setPendingDelete] = useState(null)
@@ -23,6 +24,7 @@ function AdminJobsPage({ jobs, form, editingId, editorOpen, loading, saving, onO
         <section className="admin-panel job-editor" id="job-editor">
           <div className="admin-panel-heading"><div><p className="admin-kicker">{editingId ? 'Edit role' : 'New role'}</p><h2>{editingId ? 'Update job post' : 'Create a job post'}</h2></div><button className="admin-editor-close" type="button" onClick={onCloseEditor} aria-label="Close job form"><i className="fa-solid fa-xmark"></i></button></div>
           <form className="job-form" onSubmit={onSave}>
+            <div className="job-form-row"><label>Job ID<input value={form.jobId || ''} readOnly placeholder="Auto-generated on save" /></label><label>Qualification<select name="qualification" value={form.qualification || ''} onChange={onFieldChange} required><option value="">Select qualification</option>{['Any qualification', ...qualifications].map((value) => <option key={value}>{value}</option>)}</select></label></div>
             <label>Job title<input name="title" value={form.title} onChange={onFieldChange} required maxLength="120" placeholder="e.g. Full Stack Developer" /></label>
             <div className="job-form-row"><label>Department<input name="department" value={form.department} onChange={onFieldChange} required placeholder="Engineering" /></label><label>Location<input name="location" value={form.location} onChange={onFieldChange} required placeholder="Noida, India" /></label></div>
             <div className="job-form-row"><label>Employment type<select name="employmentType" value={form.employmentType} onChange={onFieldChange}><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option></select></label><label>Workplace<select name="workplace" value={form.workplace} onChange={onFieldChange}><option>On-site</option><option>Hybrid</option><option>Remote</option></select></label></div>
@@ -48,6 +50,7 @@ function AdminJobsPage({ jobs, form, editingId, editorOpen, loading, saving, onO
               <div className="admin-job-card-main">
                 <span className={`job-status ${job.status}`}>{job.status}</span><h3>{job.title}</h3>
                 <p>{job.department} · {job.location}</p>
+                {job.jobId && <p>Job ID: {job.jobId}</p>}
                 <span className="admin-job-tags"><span>{job.employmentType}</span><span>{job.workplace}</span><span>{job.experience}</span><span>{job.applicationCount || 0} applications</span></span>
               </div>
               <button type="button" className="admin-icon-button danger" onClick={() => setPendingDelete(job)} aria-label={`Delete ${job.title}`}><i className="fa-solid fa-trash"></i></button>

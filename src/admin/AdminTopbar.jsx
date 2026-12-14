@@ -14,6 +14,7 @@ function AdminTopbar({ section, unreadInquiries, onNavigate, onLogout }) {
           <button className={section === 'jobs' ? 'active' : ''} type="button" onClick={() => onNavigate('jobs')}>Job posts</button>
           <button className={`admin-inquiries-link ${section === 'inquiries' ? 'active' : ''}`} type="button" onClick={() => onNavigate('inquiries')}>Inquiries<span className={unreadInquiries > 0 ? 'has-unread' : ''} aria-label={`${unreadInquiries} unread inquiries`}>{unreadInquiries}</span></button>
           <button className={section === 'profile' ? 'active' : ''} type="button" onClick={() => onNavigate('profile')}>Profile</button>
+          <button className={section === 'projects' ? 'active' : ''} type="button" onClick={() => onNavigate('projects')}>Projects</button>
           <button className="admin-signout-button" type="button" onClick={() => setConfirmingSignout(true)}><i className="fa-solid fa-right-from-bracket"></i>Sign out</button>
         </nav>
       </header>

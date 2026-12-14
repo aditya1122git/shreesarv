@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { qualifications, courses, specializations } from '../data/education'
 
-const initialForm = { name: '', email: '', phone: '', dob: '', address: '', currentLocation: '', qualification: '', experience: '', currentCompany: '', linkedin: '', portfolio: '', coverNote: '', consent: false }
+const initialForm = { name: '', email: '', phone: '', dob: '', address: '', currentLocation: '', qualification: '', course: '', specialization: '', experience: '', currentCompany: '', linkedin: '', portfolio: '', coverNote: '', consent: false }
 
 function JobApplicationForm({ job, onClose }) {
   const [form, setForm] = useState(initialForm)
@@ -46,7 +47,7 @@ function JobApplicationForm({ job, onClose }) {
       const response = await fetch(`/api/jobs/${encodeURIComponent(job.slug)}/apply`, { method: 'POST', body })
       const data = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(data.message || 'Unable to submit your application.')
-      setStatus({ type: 'success', text: data.message })
+      setStatus({ type: 'success', text: `${data.message} Ref No.: ${data.referenceNo}` })
       setForm(initialForm)
       setResume(null)
     } catch (error) {
@@ -64,7 +65,8 @@ function JobApplicationForm({ job, onClose }) {
           <div className="application-form-row"><label>Name <b>*</b><input name="name" value={form.name} onChange={updateField} required maxLength="120" autoComplete="name" /></label><label>Email <b>*</b><input name="email" type="email" value={form.email} onChange={updateField} required maxLength="160" autoComplete="email" /></label></div>
           <div className="application-form-row"><label>Phone No. <b>*</b><input name="phone" type="tel" value={form.phone} onChange={updateField} required maxLength="24" pattern="[+()0-9 -]{7,24}" autoComplete="tel" /></label><label>Date of birth <b>*</b><input name="dob" type="date" value={form.dob} onChange={updateField} required max={new Date().toISOString().slice(0, 10)} /></label></div>
           <label>Address <b>*</b><textarea name="address" value={form.address} onChange={updateField} required maxLength="500" rows="3" autoComplete="street-address" /></label>
-          <div className="application-form-row"><label>Current location <b>*</b><input name="currentLocation" value={form.currentLocation} onChange={updateField} required maxLength="120" /></label><label>Highest qualification <b>*</b><input name="qualification" value={form.qualification} onChange={updateField} required maxLength="160" /></label></div>
+          <div className="application-form-row"><label>Current location <b>*</b><input name="currentLocation" value={form.currentLocation} onChange={updateField} required maxLength="120" /></label><label>Highest qualification <b>*</b><select name="qualification" value={form.qualification} onChange={updateField} required><option value="">Select qualification</option>{qualifications.map((value) => <option key={value}>{value}</option>)}</select></label></div>
+          <div className="application-form-row">{[['course', 'Course', courses], ['specialization', 'Specialization', specializations]].map(([name, label, options]) => <label key={name}>{label} <b>*</b><select name={name} value={form[name] || ''} onChange={updateField} required><option value="">Select {label.toLowerCase()}</option>{options.map((value) => <option key={value}>{value}</option>)}</select></label>)}</div>
           <div className="application-form-row"><label>Total experience <b>*</b><span className="number-stepper"><button type="button" onClick={() => adjustExperience(-1)} aria-label="Decrease experience"><i className="fa-solid fa-minus"></i></button><input name="experience" type="number" value={form.experience} onChange={updateField} required min="0" max="50" step="1" inputMode="numeric" /><button type="button" onClick={() => adjustExperience(1)} aria-label="Increase experience"><i className="fa-solid fa-plus"></i></button><em>Years</em></span></label><label>Current / last company<input name="currentCompany" value={form.currentCompany} onChange={updateField} maxLength="160" /></label></div>
           <div className="application-form-row"><label>LinkedIn profile<input name="linkedin" type="url" value={form.linkedin} onChange={updateField} maxLength="300" placeholder="https://" /></label><label>Portfolio / GitHub<input name="portfolio" type="url" value={form.portfolio} onChange={updateField} maxLength="300" placeholder="https://" /></label></div>
           <label>Resume <b>*</b><span className="resume-upload"><input type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={chooseResume} required={!resume} /><i className="fa-solid fa-cloud-arrow-up"></i><strong>{resume ? resume.name : 'Choose PDF, DOC or DOCX'}</strong><small>Maximum 5 MB</small></span></label>

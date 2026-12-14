@@ -1,6 +1,10 @@
 import mongoose from 'mongoose'
+import { applicationReference } from '../utils/identifiers.js'
 
 const applicationSchema = new mongoose.Schema({
+  referenceNo: { type: String, default: applicationReference, immutable: true },
+  course: { type: String, trim: true, maxlength: 160 },
+  specialization: { type: String, trim: true, maxlength: 160 },
   job: { type: mongoose.Schema.Types.ObjectId, ref: 'Job', required: true, index: true },
   name: { type: String, required: true, trim: true, maxlength: 120 },
   email: { type: String, required: true, trim: true, lowercase: true, maxlength: 160 },
@@ -25,5 +29,6 @@ const applicationSchema = new mongoose.Schema({
 
 applicationSchema.index({ job: 1, email: 1 }, { unique: true })
 applicationSchema.index({ createdAt: -1 })
+applicationSchema.index({ referenceNo: 1 }, { unique: true, sparse: true })
 
 export default mongoose.model('Application', applicationSchema)

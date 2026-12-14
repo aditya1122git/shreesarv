@@ -8,6 +8,7 @@ import authRoutes from './routes/auth.js'
 import adminRoutes from './routes/admin.js'
 import jobRoutes from './routes/jobs.js'
 import inquiryRoutes from './routes/inquiries.js'
+import projectRoutes from './routes/projects.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const clientDist = path.resolve(__dirname, '../dist')
@@ -47,6 +48,7 @@ export function createApp() {
   app.use('/api/jobs', jobRoutes)
   app.use('/api/inquiries', inquiryRoutes)
   app.use('/api/admin', adminRoutes)
+  app.use('/api/projects', projectRoutes)
 
   if (existsSync(clientDist)) {
     app.use(express.static(clientDist, { index: false, maxAge: '1h' }))

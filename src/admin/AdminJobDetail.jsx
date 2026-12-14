@@ -77,7 +77,10 @@ function AdminJobDetail({ job: initialJob, initialTab = 'jd', onBack, onEdit }) 
                     <div><dt>Date of birth</dt><dd>{new Date(application.dob).toLocaleDateString('en-IN')}</dd></div>
                     <div><dt>Location</dt><dd>{application.currentLocation}</dd></div>
                     <div><dt>Address</dt><dd>{application.address}</dd></div>
+                    <div><dt>Ref No.</dt><dd>{application.referenceNo || '—'}</dd></div>
                     <div><dt>Qualification</dt><dd>{application.qualification}</dd></div>
+                    <div><dt>Course</dt><dd>{application.course || '—'}</dd></div>
+                    <div><dt>Specialization</dt><dd>{application.specialization || '—'}</dd></div>
                     <div><dt>Experience</dt><dd>{application.experience} years</dd></div>
                     {application.currentCompany && <div><dt>Company</dt><dd>{application.currentCompany}</dd></div>}
                   </dl>

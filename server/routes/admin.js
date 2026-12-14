@@ -6,6 +6,7 @@ import Job from '../models/Job.js'
 import Inquiry from '../models/Inquiry.js'
 import Application from '../models/Application.js'
 import { requireAdmin } from '../middleware/auth.js'
+import { createJobWithId } from '../utils/identifiers.js'
 
 const router = Router()
 
@@ -45,6 +46,7 @@ function jobPayload(body) {
   const status = body.status === 'published' ? 'published' : 'draft'
   return {
     title: String(body.title).trim(),
+    qualification: String(body.qualification || '').trim(),
     department: String(body.department).trim(),
     location: String(body.location).trim(),
     employmentType: body.employmentType,
@@ -217,7 +219,7 @@ router.post('/jobs', async (req, res, next) => {
     if (validationError) return res.status(400).json({ message: validationError })
 
     const payload = jobPayload(req.body)
-    const job = await Job.create({
+    const job = await createJobWithId(Job, {
       ...payload,
       slug: await uniqueSlug(payload.title),
       createdBy: req.adminId,

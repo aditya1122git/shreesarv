@@ -38,6 +38,7 @@ function CareerDetail({ slug }) {
         </section>
         <section className="career-detail career-detail-single">
           <article className="career-description">
+            <p>Job ID: {job.jobId || '—'} · Qualification: {job.qualification || 'Not specified'}</p>
             <h2>About the role</h2><p className="career-long-copy">{job.description}</p>
             {job.responsibilities?.length > 0 && <><h2>What you’ll do</h2><ul>{job.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul></>}
             {job.requirements?.length > 0 && <><h2>What we’re looking for</h2><ul>{job.requirements.map((item) => <li key={item}>{item}</li>)}</ul></>}

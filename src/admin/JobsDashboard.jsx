@@ -5,6 +5,7 @@ import AdminProfile from './AdminProfile'
 import Inquiries from './Inquiries'
 import AdminJobsPage from './AdminJobsPage'
 import AdminJobDetail from './AdminJobDetail'
+import AdminProjects from './AdminProjects'
 
 const emptyJob = { title: '', department: '', location: '', employmentType: 'Full-time', workplace: 'On-site', experience: '', summary: '', description: '', responsibilities: '', requirements: '', skills: '', applicationEmail: 'shreesarvpvtltd@gmail.com', deadline: '', status: 'draft' }
 const listToText = (value, separator) => (value || []).join(separator)
@@ -142,6 +143,7 @@ function JobsDashboard({ admin, section, onNavigate, onLogout, onAdminUpdate }) 
 
         {section === 'dashboard' && <DashboardOverview admin={admin} jobs={jobs} inquiryCount={inquiryCount} applicationCount={applicationCount} />}
         {section === 'profile' && <AdminProfile admin={admin} onUpdated={onAdminUpdate} />}
+        {section === 'projects' && <AdminProjects />}
         {section === 'inquiries' && <Inquiries onUnreadChange={setInquiryCount} />}
         {section === 'jobs' && (selectedJob ? <AdminJobDetail job={selectedJob} initialTab={selectedJobTab} onBack={() => setSelectedJob(null)} onEdit={editJob} /> : <AdminJobsPage jobs={jobs} form={form} editingId={editingId} editorOpen={editorOpen} loading={loading} saving={saving} onOpenEditor={openNewJob} onCloseEditor={resetForm} onFieldChange={updateField} onSave={saveJob} onEdit={editJob} onStatus={updateStatus} onDelete={deleteJob} onOpenDetail={openJobDetail} />)}
       </section>

@@ -16,7 +16,7 @@ import CareerDetail from './components/CareerDetail'
 
 function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
-  const isAdminRoute = ['/admin/login', '/admin/dashboard', '/admin/jobs', '/admin/inquiries', '/admin/profile'].includes(currentPath)
+  const isAdminRoute = ['/admin/login', '/admin/dashboard', '/admin/jobs', '/admin/inquiries', '/admin/profile', '/admin/projects'].includes(currentPath)
   const careerMatch = currentPath.match(/^\/careers\/([^/]+)$/)
 
   useEffect(() => {

@@ -85,7 +85,8 @@ router.post('/:slug/apply', applicationLimiter, resumeUpload, async (req, res, n
       if (value && !/^https?:\/\//i.test(value)) return res.status(400).json({ message: `${field === 'linkedin' ? 'LinkedIn' : 'Portfolio'} URL must start with http:// or https://.` })
     }
 
-    await Application.create({
+    if (!String(body.course || '').trim() || !String(body.specialization || '').trim()) return res.status(400).json({ message: 'Please select your course and specialization.' })
+    const application = await Application.create({
       job: job._id,
       name: String(body.name).trim(),
       email,
@@ -94,6 +95,8 @@ router.post('/:slug/apply', applicationLimiter, resumeUpload, async (req, res, n
       address: String(body.address).trim(),
       currentLocation: String(body.currentLocation).trim(),
       qualification: String(body.qualification).trim(),
+      course: String(body.course).trim(),
+      specialization: String(body.specialization).trim(),
       experience: String(experienceYears),
       currentCompany: String(body.currentCompany || '').trim(),
       linkedin: String(body.linkedin || '').trim(),
@@ -107,7 +110,7 @@ router.post('/:slug/apply', applicationLimiter, resumeUpload, async (req, res, n
       },
     })
 
-    return res.status(201).json({ message: 'Application received successfully.' })
+    return res.status(201).json({ message: 'Application received successfully.', referenceNo: application.referenceNo })
   } catch (error) {
     if (error?.code === 11000) return res.status(409).json({ message: 'You have already applied for this role with this email.' })
     return next(error)

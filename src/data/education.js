@@ -1,0 +1,3 @@
+export const qualifications = ['Secondary (10th)', 'Higher secondary (12th)', 'Diploma', 'Undergraduate', 'Postgraduate', 'Doctorate', 'Other']
+export const courses = ['10th', '12th', 'Diploma', 'B.Tech / B.E.', 'BCA', 'B.Sc.', 'B.Com.', 'BBA', 'BA', 'M.Tech / M.E.', 'MCA', 'M.Sc.', 'MBA', 'M.Com.', 'MA', 'Ph.D.', 'Other']
+export const specializations = ['General', 'Computer Science', 'Information Technology', 'Software Engineering', 'AI & Machine Learning', 'Data Science', 'Cybersecurity', 'Electronics & Communication', 'Electrical Engineering', 'Mechanical Engineering', 'Civil Engineering', 'Commerce', 'Finance', 'Marketing', 'Human Resources', 'Other']

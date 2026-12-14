@@ -10,6 +10,7 @@ function sectionFromPath() {
   if (path === routes.jobs) return 'jobs'
   if (path === routes.inquiries) return 'inquiries'
   if (path === routes.profile) return 'profile'
+  if (path === routes.projects) return 'projects'
   return 'dashboard'
 }
 

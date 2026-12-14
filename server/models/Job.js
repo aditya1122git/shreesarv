@@ -2,6 +2,8 @@ import mongoose from 'mongoose'
 
 const jobSchema = new mongoose.Schema(
   {
+    jobId: { type: String, match: /^\d{6}$/, immutable: true },
+    qualification: { type: String, trim: true, maxlength: 160, default: '' },
     title: { type: String, required: true, trim: true, maxlength: 120 },
     slug: { type: String, required: true, unique: true, trim: true, lowercase: true, maxlength: 150 },
     department: { type: String, required: true, trim: true, maxlength: 80 },
@@ -24,5 +26,6 @@ const jobSchema = new mongoose.Schema(
 )
 
 jobSchema.index({ status: 1, publishedAt: -1 })
+jobSchema.index({ jobId: 1 }, { unique: true, sparse: true })
 
 export default mongoose.model('Job', jobSchema)
